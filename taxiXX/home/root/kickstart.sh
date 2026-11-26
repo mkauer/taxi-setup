@@ -18,7 +18,8 @@ chmod -R go-rwx /home/root/.ssh
 # FPGA Firmware
 #------------------------------------------
 #FPGA="0x217_taxitop_icescint_06_11_2020_Taxi_3.1.bit"
-FPGA="taxiTop_iceScint_0x0301.bit"
+#FPGA="taxiTop_iceScint_0x0301.bit"
+FPGA="taxiTop_iceScint_0x0400.bit"
 echo "TAXI firmware ${FPGA}"
 rm /opt/taxi/firmware/default*
 ln -sf /opt/taxi/firmware/${FPGA} /opt/taxi/firmware/defaultFirmware.bit
@@ -47,22 +48,27 @@ ls -hAl /opt/taxi/udaq/firmware/firmware.bin
 # Runtime init scripts for udaqdrv.ko and fpgaboot
 #------------------------------------------
 for n in 2 3 4 5 ; do
-    ln -sf /etc/init.d/fpgaboot.d /etc/rc${n}.d/S41fpgaboot.d
-    ln -sf /etc/init.d/udaqdrv.d /etc/rc${n}.d/S63udaqdrv.d
+    ln -sf /etc/init.d/fpgaboot.d   /etc/rc${n}.d/S41fpgaboot.d
+    ln -sf /etc/init.d/fpgaconfig.d /etc/rc${n}.d/S62config.d
+    ln -sf /etc/init.d/udaqdrv.d    /etc/rc${n}.d/S63udaqdrv.d
 done
 for n in 0 1 6 ; do
-    ln -sf /etc/init.d/fpgaboot.d /etc/rc${n}.d/K41fpgaboot.d
-    ln -sf /etc/init.d/udaqdrv.d /etc/rc${n}.d/K63udaqdrv.d
+    ln -sf /etc/init.d/fpgaboot.d   /etc/rc${n}.d/K41fpgaboot.d
+    ln -sf /etc/init.d/fpgaconfig.d /etc/rc${n}.d/K62config.d
+    ln -sf /etc/init.d/udaqdrv.d    /etc/rc${n}.d/K63udaqdrv.d
 done
 #for n in 0 1 2 3 4 5 6 ; do
 #    rm /etc/init.d/fpgaboot.d.00${n}
 #    ln -sf /etc/init.d/fpgaboot.d /etc/init.d/fpgaboot.d.00${n}
 #done
-rm /etc/init.d/fpgaboot.d.0*
-rm /etc/init.d/udaqdrv.d.0*
-#ls -hAl /etc/rc?.d/*udaqdrv.d
-#ls -hAl /etc/rc?.d/*fpgaboot.d
-#ls -hAl /etc/init.d/fpgaboot.d*
+
+#ls -hAl /etc/init.d/*udaqdrv.d*
+#ls -hAl /etc/init.d/*fpgaboot.d*
+#ls -hAl /etc/init.d/*fpgaconfig.d*
+
+#ls -hAl /etc/rc?.d/*udaqdrv.d*
+#ls -hAl /etc/rc?.d/*fpgaboot.d*
+#ls -hAl /etc/rc?.d/*fpgaconfig.d*
 
 
 # Restart udaqdrv and fpgaboot if nothing is running
@@ -70,6 +76,7 @@ rm /etc/init.d/udaqdrv.d.0*
 check=`ps ux | grep -v grep | grep -E "field_hub|dump_hist"`
 if [ -z "$check" ]; then
     /etc/init.d/fpgaboot.d restart
+    /etc/init.d/fpgaconfig.d
     /etc/init.d/udaqdrv.d restart
 fi
 
