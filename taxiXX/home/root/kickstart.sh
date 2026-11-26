@@ -2,7 +2,7 @@
 
 # Initial TAXI hub setup
 # mkauer
-version=2026-11-26
+version=2026-11-27
 
 
 source /home/root/.profile

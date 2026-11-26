@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # copy files to a taxi host and run the kickstart.sh
-# 2025-10-21
+# 2026-11-27
 
 if [ -z "$1" ]; then
     echo "specify a hostname"
@@ -18,7 +18,7 @@ chmod go-rwx     ./taxiXX/home/root
 chmod -R go-rwx  ./taxiXX/home/root/.ssh
 chmod ug+x       ./taxiXX/home/root/kickstart.sh
 chmod ug+x       ./taxiXX/home/root/rekick-spts.sh
-chmod ugo+x      ./taxiXX/etc/init.d/*.d
+chmod ugo+x      ./taxiXX/etc/init.d/*.d*
 
 # copy files over
 echo -e "\nCopying files to ${host} ..."
