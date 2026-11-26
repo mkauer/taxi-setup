@@ -2,7 +2,7 @@
 
 # Initial TAXI hub setup
 # mkauer
-version=2025-10-21
+version=2026-11-26
 
 
 source /home/root/.profile
@@ -19,6 +19,7 @@ chmod -R go-rwx /home/root/.ssh
 #------------------------------------------
 #FPGA="0x217_taxitop_icescint_06_11_2020_Taxi_3.1.bit"
 FPGA="taxiTop_iceScint_0x0301.bit"
+echo "TAXI firmware ${FPGA}"
 rm /opt/taxi/firmware/default*
 ln -sf /opt/taxi/firmware/${FPGA} /opt/taxi/firmware/defaultFirmware.bit
 ls -hAl /opt/taxi/firmware/defaultFirmware.bit
@@ -31,8 +32,9 @@ DIST="udaq-dist-dec_26_2024"
 rm -r /opt/taxi/udaq
 ln -sf /opt/taxi/sfw/${DIST} /opt/taxi/udaq
 ls -hAl /opt/taxi/udaq
-FIRM=`ls /opt/taxi/udaq/firmware/udaq*.bin`
-echo $FIRM
+#FIRM=`ls /opt/taxi/udaq/firmware/udaq*.bin`
+FIRM=/opt/taxi/udaq/firmware/udaq4.1-jul_01_2026.bin
+echo "UDAQ firmware ${FIRM}"
 ln -sf ${FIRM} /opt/taxi/udaq/firmware/firmware.bin
 ls -hAl /opt/taxi/udaq/firmware/firmware.bin
 

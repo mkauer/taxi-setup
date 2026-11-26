@@ -1,5 +1,5 @@
 
-# Stage this package in your /home/user on access:
+# Stage this package in your /home/$USER on access:
 [mkauer@access ~]$ git clone git@github.com:mkauer/taxi-setup.git 
 
 # Then from access you can run the install-taxi.sh <taxi-hostname>

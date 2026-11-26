@@ -1,0 +1,7 @@
+
+This firmware fixes the +/- 11ns offset:
+uDAQ-2.0-mkauer-20260701.bin
+
+But to avoid confusion I'm renaming it:
+udaq4.1-jul_01_2026.bin
+
