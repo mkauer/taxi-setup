@@ -7,5 +7,9 @@ if [ ! -z "$check" ]; then
     exit 1
 fi
 
+VER=`ls -l /opt/taxi/udaq/firmware/firmware.bin`
+VER=${VER##*-> }
+echo "Reprogramming with ${VER}"
+
 reprogram $CHANS /opt/taxi/udaq/firmware/firmware.bin
 
